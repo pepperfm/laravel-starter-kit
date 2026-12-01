@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 
-it('renders json exceptions without optional api responder package', function () {
+it('renders json exceptions without optional api responder package', function (): void {
     Route::get('/_test-json-exception', static function (): void {
         throw new RuntimeException('Unexpected failure');
     });

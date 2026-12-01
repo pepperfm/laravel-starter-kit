@@ -68,5 +68,4 @@ enum StarterKitPreset: string
     {
         return $this === self::Admin || $this === self::Full;
     }
-
 }

@@ -1,3 +1,8 @@
+PUN ?= pun
+
+.NOTPARALLEL:
+.PHONY: php-style php-style-check
+
 #-----------------------------------------------------------
 # Docker
 #-----------------------------------------------------------
@@ -48,12 +53,14 @@ env:
 #-----------------------------------------------------------
 # Linter
 #-----------------------------------------------------------
-pint:
-	./vendor/bin/sail pint -v --test
+php-style-check:
+	$(PUN) format --test
+	$(PUN) lint
 
-# Fix code directly
-pint-hard:
-	./vendor/bin/sail pint -v
+php-style:
+	$(PUN) format
+	$(PUN) lint --fix
+	$(PUN) format
 
 stan:
 	./vendor/bin/sail bin phpstan analyse
@@ -61,6 +68,5 @@ stan:
 test:
 	./vendor/bin/sail php artisan test
 
-#check: pint lint analyze test
-check: pint stan test
-style: pint-hard
+check: php-style stan test
+style: php-style

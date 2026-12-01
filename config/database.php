@@ -4,19 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Support\Str;
 
-$sailAddress = static function (string $host, string $service): string {
-    return filter_var(env('LARAVEL_SAIL', false), FILTER_VALIDATE_BOOL)
+$sailAddress = static fn(string $host, string $service): string => filter_var(env('LARAVEL_SAIL', false), FILTER_VALIDATE_BOOL)
         && in_array($host, ['127.0.0.1', 'localhost'], true)
         ? $service
         : $host;
-};
 
-$sailPort = static function (string $host, string $port, string $internalPort): string {
-    return filter_var(env('LARAVEL_SAIL', false), FILTER_VALIDATE_BOOL)
+$sailPort = static fn(string $host, string $port, string $internalPort): string => filter_var(env('LARAVEL_SAIL', false), FILTER_VALIDATE_BOOL)
         && in_array($host, ['127.0.0.1', 'localhost'], true)
         ? $internalPort
         : $port;
-};
 
 $pgsqlHost = (string) env('DB_HOST', '127.0.0.1');
 $redisHost = (string) env('REDIS_HOST', '127.0.0.1');
@@ -166,7 +162,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_database_'),
+            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_') . '_database_'),
         ],
 
         'default' => [

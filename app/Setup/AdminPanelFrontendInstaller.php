@@ -13,6 +13,19 @@ final class AdminPanelFrontendInstaller
 {
     private const STUB_PATH = 'stubs/admin-panel';
 
+    /**
+     * SHA-256 of the three pristine Laravel skeleton files this preset can replace.
+     * Customized files are never overwritten. Already published files are safe to retry.
+     *
+     * @var array<string, string>
+     */
+    private const array REPLACEABLE_SKELETON_HASHES = [
+        'package.json' => 'faa8b9989e837f0c2243b029ba361c08965393c860bd4211d4c2a7c7592dab5e',
+        'bun.lock' => '7f53325a981f3be9bbade839873ebffbf189492a7fd7fb59439af866fc0d6769',
+        'vite.config.js' => 'b79dffc57362f908a5f6a451c4c4bc1543a7f43b596300691f754f5c8b320312',
+        'resources/css/app.css' => 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+    ];
+
     public function publish(): bool
     {
         return $this->publishPresetFiles();
@@ -62,19 +75,6 @@ final class AdminPanelFrontendInstaller
 
         return true;
     }
-
-    /**
-     * SHA-256 of the three pristine Laravel skeleton files this preset can replace.
-     * Customized files are never overwritten. Already published files are safe to retry.
-     *
-     * @var array<string, string>
-     */
-    private const array REPLACEABLE_SKELETON_HASHES = [
-        'package.json' => 'faa8b9989e837f0c2243b029ba361c08965393c860bd4211d4c2a7c7592dab5e',
-        'bun.lock' => '7f53325a981f3be9bbade839873ebffbf189492a7fd7fb59439af866fc0d6769',
-        'vite.config.js' => 'b79dffc57362f908a5f6a451c4c4bc1543a7f43b596300691f754f5c8b320312',
-        'resources/css/app.css' => 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-    ];
 
     public function canInstall(): bool
     {
@@ -205,14 +205,12 @@ final class AdminPanelFrontendInstaller
 
     private function determinePackageManager(): string
     {
-        $manager = match (true) {
+        return match (true) {
             file_exists(base_path('pnpm-lock.yaml')) => 'pnpm',
             file_exists(base_path('bun.lock')), file_exists(base_path('bun.lockb')) => 'bun',
             file_exists(base_path('yarn.lock')) => 'yarn',
             default => 'bun',
         };
-
-        return $manager;
     }
 
     private function removeOtherLockfiles(string $manager): void

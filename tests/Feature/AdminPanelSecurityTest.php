@@ -21,7 +21,7 @@ it('ships a guarded panel with a functioning session login/logout flow', functio
         ->and($middleware)->toContain("'/panel/login'")
         ->and($command)->toContain("#[Signature('panel:user')]")
         ->toContain('$this->secret(')
-        ->and($controller)->toContain('public function create(): \\Inertia\\Response');
+        ->and($controller)->toContain('public function create(): \Inertia\Response');
 });
 
 it('does not ship legacy Filament or Hasnayeen public assets', function (): void {

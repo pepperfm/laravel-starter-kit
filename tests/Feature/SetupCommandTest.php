@@ -162,7 +162,7 @@ it('defines observability package post install commands', function (): void {
         ['telescope:install'],
         ['migrate'],
     ])->and(StarterKitPackageRegistry::postInstallCommandsFor('laravel/pulse'))->toBe([
-        ['vendor:publish', '--provider=Laravel\\Pulse\\PulseServiceProvider'],
+        ['vendor:publish', '--provider=Laravel\Pulse\PulseServiceProvider'],
         ['migrate'],
     ]);
 });
@@ -197,26 +197,26 @@ it('adds sanctum api token support to the user model content', function (): void
     $addSanctumTrait->setAccessible(true);
 
     $content = <<<'PHP'
-<?php
+        <?php
 
-declare(strict_types=1);
+        declare(strict_types=1);
 
-namespace App\Models;
+        namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+        use Illuminate\Database\Eloquent\Factories\HasFactory;
+        use Illuminate\Foundation\Auth\User as Authenticatable;
+        use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
-{
-    use HasFactory, Notifiable;
-}
-PHP;
+        class User extends Authenticatable
+        {
+            use HasFactory, Notifiable;
+        }
+        PHP;
 
     $updated = $addSanctumTrait->invoke($command, $content);
 
     expect($updated)
-        ->toContain('use Laravel\\Sanctum\\HasApiTokens;')
+        ->toContain('use Laravel\Sanctum\HasApiTokens;')
         ->toContain('use HasApiTokens, HasFactory, Notifiable;');
 });
 
@@ -226,16 +226,16 @@ it('registers api routes in the bootstrap routing definition', function (): void
     $addApiRoutes->setAccessible(true);
 
     $content = <<<'PHP'
-<?php
+        <?php
 
-return Application::configure(basePath: dirname(__DIR__))
-    ->withRouting(
-        web: __DIR__ . '/../routes/web.php',
-        commands: __DIR__ . '/../routes/console.php',
-        health: '/up',
-    )
-    ->create();
-PHP;
+        return Application::configure(basePath: dirname(__DIR__))
+            ->withRouting(
+                web: __DIR__ . '/../routes/web.php',
+                commands: __DIR__ . '/../routes/console.php',
+                health: '/up',
+            )
+            ->create();
+        PHP;
 
     $updated = $addApiRoutes->invoke($command, $content);
 
@@ -259,8 +259,8 @@ it('prefers active env values and safely replaces dollar signs in passwords', fu
     $env = "# DB_HOST=pgsql\nDB_HOST=example.internal\nDB_PASSWORD=old";
 
     expect($read->invoke($command, $env, 'DB_HOST'))->toBe('example.internal');
-    $updated = $replace->invoke($command, $env, 'DB_PASSWORD', 'foo$1\\bar');
-    expect($updated)->toContain('DB_PASSWORD=foo$1\\bar')
+    $updated = $replace->invoke($command, $env, 'DB_PASSWORD', 'foo$1\bar');
+    expect($updated)->toContain('DB_PASSWORD=foo$1\bar')
         ->not->toContain('DB_PASSWORD=old');
 });
 
@@ -273,7 +273,6 @@ it('resolves host and Docker database and Redis service names without rewriting 
         ->and($resolve->invoke($command, 'redis', 'redis', false))->toBe('127.0.0.1')
         ->and($resolve->invoke($command, 'remote.example', 'pgsql', false))->toBe('remote.example');
 });
-
 
 it('routes optional Composer requirements through Sail when selected', function (): void {
     $command = app(SetupCommand::class);
@@ -322,7 +321,7 @@ it('keeps complete scripts for manual setup and avoids install api Composer recu
         ->and($commands['database migrations'])->toBe([['migrate']]);
 });
 
-it('honors the standalone launcher's PostgreSQL and Sail environment settings', function (): void {
+it('honors PostgreSQL and Sail environment settings from the standalone launcher', function (): void {
     $previous = getenv('PEPPERFM_NEW_CONFIG');
 
     try {
